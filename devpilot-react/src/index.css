@@ -1,0 +1,35 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root { --bg: #fafafa; --surface: #ffffff; --fg: #18181b; --muted: #63636e; --line: #e4e4e7; }
+.dark { --bg: #09090b; --surface: #131316; --fg: #f4f4f5; --muted: #a1a1aa; --line: #27272a; color-scheme: dark; }
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+}
+
+body { background: var(--bg); color: var(--fg); -webkit-font-smoothing: antialiased; }
+
+.dot-grid {
+  background-image: radial-gradient(var(--line) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+.aurora {
+  background: radial-gradient(60% 50% at 50% 0%, rgb(99 102 241 / 0.22), transparent 70%),
+    radial-gradient(35% 35% at 80% 20%, rgb(16 185 129 / 0.14), transparent 70%);
+}
+
+/* Streamdown styles */
+@source "../node_modules/streamdown/dist/*.js";
+@source "../node_modules/@streamdown/code/dist/*.js";
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-border: var(--line);
+  --color-muted-foreground: var(--fg);
+}
+.markdown { --muted: var(--surface); }
